@@ -1,3 +1,5 @@
+const API_URL = "https://mini-project-mqpx.onrender.com";
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const subject = document.getElementById("subject").value;
@@ -18,23 +20,4 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
-async function loadTasks() {
-  try {
-    const res = await fetch(`${API_URL}/tasks`);
-    const tasks = await res.json();
-    taskList.innerHTML = "";
-    tasks.forEach((task) => {
-      const div = document.createElement("div");
-      div.className = "bg-white p-4 rounded shadow";
-      div.innerHTML = `
-        <p>Subject: ${task.subject}</p>
-        <p>Total Hours: ${task.hours}</p>
-        <p>Deadline: ${new Date(task.deadline).toLocaleDateString()}</p>
-      `;
-      taskList.appendChild(div);
-    });
-  } catch (error) {
-    taskList.innerHTML = "<p>Error loading tasks</p>";
-  }
-}
 
