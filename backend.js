@@ -1,11 +1,15 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const path = require("path");  // For static file serving
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Serve static files from 'public' folder
+app.use(express.static(path.join(__dirname, "public")));
 
 // MongoDB Connection
 mongoose.connect("mongodb+srv://nandu:nandu121217@cluster0.ywyu4jq.mongodb.net/ai-based-study-planner?retryWrites=true&w=majority&appName=Cluster0")
@@ -41,12 +45,13 @@ app.get("/tasks", async (req, res) => {
   }
 });
 
-// Add root route to avoid 'Cannot GET /' error
+// Serve index.html at root
 app.get('/', (req, res) => {
-  res.send('Backend is running');
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// Start server
-app.listen(5000, () => {
-  console.log("🚀 Server running on port 5000");
+// Start server (use environment port or 5000)
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
 });
