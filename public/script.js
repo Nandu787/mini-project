@@ -1,7 +1,6 @@
-// ✅ Set API URL to your deployed backend
+// ✅ Auto-detect API URL (works locally + on Render)
 const API_URL = window.location.origin;
 
-// ✅ Grab elements (may not exist on all pages)
 const form = document.getElementById("taskForm");
 const taskList = document.getElementById("taskList");
 
@@ -55,6 +54,11 @@ if (taskList) {
           <h2 class="font-bold">${task.subject}</h2>
           <p>Total Hours: ${task.hours}</p>
           <p>Deadline: ${new Date(task.deadline).toLocaleDateString()}</p>
+          <p>Daily Plan: ${task.perDay} hrs/day</p>
+          <p>Status: ${task.completed ? "✅ Completed" : "❌ Pending"}</p>
+          ${!task.completed
+            ? `<button onclick="markComplete('${task._id}')" class="mt-2 bg-green-500 text-white px-3 py-1 rounded">Mark Complete</button>`
+            : ""}
         `;
         taskList.appendChild(div);
       });
@@ -65,5 +69,19 @@ if (taskList) {
   }
 
   loadTasks();
+
+  // ✅ Mark Complete function
+  window.markComplete = async function (id) {
+    try {
+      const res = await fetch(`${API_URL}/tasks/${id}/complete`, {
+        method: "PUT",
+      });
+      if (!res.ok) throw new Error("Failed to complete task");
+      loadTasks();
+    } catch (err) {
+      console.error(err);
+      alert("❌ Could not update task");
+    }
+  };
 }
 
