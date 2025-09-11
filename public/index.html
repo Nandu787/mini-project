@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Study Planner</title>
+  <script src="script.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col items-center p-6">
+  <h1 class="text-2xl font-bold mb-4">AI Based Study Planner</h1>
+
+  <form id="taskForm" class="bg-white p-4 rounded shadow-md w-96">
+    <input type="text" id="subject" placeholder="Subject" class="w-full p-2 border rounded mb-2" required>
+    <input type="number" id="hours" placeholder="Total Hours" class="w-full p-2 border rounded mb-2" required>
+    <input type="date" id="deadline" class="w-full p-2 border rounded mb-2" required>
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Add Task</button>
+  </form>
+
+  <a href="dashboard.html" class="mt-4 text-blue-600 underline">Go to Dashboard</a>
+</body>
+</html>
